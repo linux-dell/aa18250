@@ -10,18 +10,35 @@ undo each fix.
 
 ## Installation
 
-Not installed yet: everything in this repository was tested in a Live session. The Fedora 45
-Workstation Live image starts normally with Secure Boot enabled, with a working display and
-no workarounds. With the storage mode in the BIOS setup (**SATA/NVMe Operation**) set to
-**AHCI/NVMe**, it sees both SSDs.
+> [!IMPORTANT]
+> Before installing Fedora 45, set the storage mode in the BIOS setup to **AHCI/NVMe**. With
+> **RAID On** (Intel RST with VMD), the installer does not see any SSD.
 
-**RAID On** (Intel RST with VMD) has not been tested. On the Dell Pro Max 18 Plus (MB18250),
-which also has a Core Ultra 200HX processor, the Fedora 45 installer does not see any SSD in
-that mode. This laptop may behave the same way.
+The setting is called **SATA/NVMe Operation**. You may need to turn on
+**Advanced Setup** in the top left of the BIOS setup to see this option.
 
-**If Windows is already installed**, changing the storage mode may stop it from booting.
-**Always have your BitLocker recovery key ready before touching storage / firmware /
-booting settings.**
+**If Windows is already installed** with RAID On, it may fail to boot after switching to
+AHCI/NVMe, with `INACCESSIBLE_BOOT_DEVICE` (0x7B). If it happens, switching back should make it
+boot again. **Always have your BitLocker recovery key ready before touching storage /
+firmware / booting settings.**
+
+With AHCI/NVMe, the Fedora 45 Workstation Live image starts normally with Secure Boot
+enabled, with a working display and no workarounds, and sees both SSDs. Everything else in
+this repository was tested in that Live session.
+
+### Why RAID On does not work
+
+The Fedora 45 Workstation image has kernel 7.2.11, which cannot set up this laptop's VMD
+controller, so the SSDs behind it never appear. The kernel log shows this message from
+`vmd`:
+
+```
+Unknown Bus Offset Setting (3)
+```
+
+This is the same message as on the Dell Pro Max 18 Plus (MB18250), which also has a Core Ultra
+200HX processor. There, newer kernels can set up the controller. This has not been tested on
+this laptop yet.
 
 ## Test machine
 
