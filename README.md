@@ -26,19 +26,22 @@ With AHCI/NVMe, the Fedora 45 Workstation Live image starts normally with Secure
 enabled, with a working display and no workarounds, and sees both SSDs. Everything else in
 this repository was tested in that Live session.
 
-### Why RAID On does not work
+### Why RAID On does not work in the installer
 
 The Fedora 45 Workstation image has kernel 7.2.11, which cannot set up this laptop's VMD
-controller, so the SSDs behind it never appear. The kernel log shows this message from
-`vmd`:
+controller (`8086:ad0b`), so the SSDs behind it never appear. The kernel log shows this
+message from `vmd`:
 
 ```
 Unknown Bus Offset Setting (3)
 ```
 
 This is the same message as on the Dell Pro Max 18 Plus (MB18250), which also has a Core Ultra
-200HX processor. There, newer kernels can set up the controller. This has not been tested on
-this laptop yet.
+200HX processor.
+
+Kernel 7.3.10 sets up the controller. After installing with AHCI/NVMe and updating to
+kernel 7.3.10, RAID On can be turned on: both SSDs appear behind the VMD controller and Fedora
+boots normally.
 
 ## Test machine
 
