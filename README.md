@@ -102,12 +102,13 @@ As of Fedora 45.
 | Presence sensor | | ✅ Works | GNOME does not use it. Takes about 4 seconds to detect someone after it is turned on |
 | SD card reader | `10ec:525a` | ✅ Works | `rtsx_pci`. Push-in slot without a spring, the card sticks out about 11 mm |
 | HDMI | | ❓ Not tested | |
-| NPU | `8086:ad1d` | ❓ Not tested | `intel_vpu` and its firmware load |
+| NPU | `8086:ad1d` | ☑️ Works, but stays at 733 MHz after boot until its driver is loaded again | [OpenVINO needs Intel's NPU compiler, which Fedora does not include](docs/npu.md) |
 
 ## Guides
 
 - [Keyboard](docs/keyboard.md): what the special keys do, setting up M1 to M4 and the performance key
 - [Power use](docs/power.md): suspend, Ethernet problems, idle power, power modes and fans
+- [NPU](docs/npu.md): setup, the 733 MHz problem, driver tests, and inference speed and power compared with the CPU and GPU
 - [NVIDIA](docs/nvidia.md): test results with the included driver, and what is left to check
 
 ## Licence
