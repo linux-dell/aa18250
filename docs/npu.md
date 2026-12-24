@@ -1,5 +1,10 @@
 # NPU
 
+> [!CAUTION]
+> OpenVINO has telemetry turned on by default: every program that imports it sends usage
+> data to Intel through Google Analytics. See
+> [Turn off OpenVINO telemetry](https://github.com/linux-dell/npu-intel-3720#turn-off-openvino-telemetry).
+
 **Status: works on Fedora 45 after two extra steps.** The NPU (Intel NPU 3720, "Intel AI
 Boost", PCI `8086:ad1d`) passes Intel's driver tests and runs inference through OpenVINO.
 It needs Intel's model compiler, which Fedora does not include, and after every boot it
@@ -10,14 +15,10 @@ result than the integrated GPU.
 ## Setup
 
 The kernel driver (`intel_vpu`), the firmware and the user-space driver are all in
-Fedora. What is missing is the model compiler: Fedora's `intel-npu-driver` package does
-not include it, so OpenVINO lists the NPU but compiling any model for it fails with
-`ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`. Intel ships the compiler,
-`libnpu_driver_compiler.so`, in the `intel-driver-compiler-npu` package of its
-[linux-npu-driver](https://github.com/intel/linux-npu-driver/releases) releases, built
-for Ubuntu. Taking the library from the release of the same version as Fedora's driver
-(1.32.0) and pointing `LD_LIBRARY_PATH` at it is enough; nothing has to be installed
-system-wide.
+Fedora; only the model compiler is missing. Without it OpenVINO lists the NPU, but
+compiling any model for it fails with `ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`. The steps,
+the test scripts used below and a note on OpenVINO's telemetry are in
+[npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
 
 Tested with:
 
@@ -28,10 +29,6 @@ Tested with:
 | `intel-npu-driver` | 1.32.0 |
 | `intel-compute-runtime` | 26.44.40734.11 (for the integrated GPU) |
 | OpenVINO | 2026.5.1, from pip |
-
-After upgrading `intel-npu-firmware`, run `sudo dracut -f` before rebooting: Fedora puts
-the NPU firmware into the initramfs, and the package upgrade does not rebuild it, so the
-old firmware stays in use.
 
 ## 733 MHz after boot
 

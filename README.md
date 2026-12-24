@@ -85,7 +85,7 @@ As of Fedora 45.
 | Presence sensor | | ✅ | GNOME does not use it. Takes about 4 seconds to detect someone after it is turned on |
 | SD card reader | `10ec:525a` | ✅ | `rtsx_pci`. Push-in slot without a spring, the card sticks out about 11 mm |
 | HDMI | | ❓ | |
-| NPU | `8086:ad1d` | ☑️ | [Needs Intel's NPU compiler, and runs at 733 MHz until its driver is loaded again](#npu) |
+| **NPU** | `8086:ad1d` | **⚠️ Privacy warning** | **[See below](#npu)** |
 
 ## AI capability
 
@@ -112,10 +112,11 @@ it back. While it is present, it keeps the CPU out of deep idle states, which co
 **Problem:** OpenVINO lists the NPU, but compiling any model for it fails with
 `ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`, because Fedora's `intel-npu-driver` does not include
 the model compiler. Also, after every boot the NPU runs at 733 MHz instead of 1600 MHz, so
-inference is about half as fast.
+inference is about half as fast. Also, OpenVINO sends telemetry by default.
 
 **Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
-version, and load the driver again after boot. Details: [NPU](docs/npu.md#setup) and
+version, load the driver again after boot, and turn off OpenVINO's telemetry. Steps:
+[npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup) and
 [733 MHz after boot](docs/npu.md#733-mhz-after-boot).
 
 ## Guides
